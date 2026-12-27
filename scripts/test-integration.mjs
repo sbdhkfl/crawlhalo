@@ -439,11 +439,13 @@ async function main() {
     { plan: verify.data.license.plan, maxPages: verify.data.license.maxPages, email: verify.data.license.email, orderId: verify.data.license.orderId },
     { plan: 'solo', maxPages: 250, email: 'buyer@example.com', orderId: order1.id },
   );
-  // Tamper with the signature (last character changed deterministically).
+  // Tamper with the signature. Change a character in the middle rather than the final
+  // character: the last base64url character of a 64-byte signature carries padding bits, so
+  // some substitutions there decode to the same signature bytes.
   const parts = license1.split('.');
-  const lastChar = parts[2].slice(-1);
-  const replacement = lastChar === 'A' ? 'B' : 'A';
-  const tampered = `${parts[0]}.${parts[1]}.${parts[2].slice(0, -1)}${replacement}`;
+  const tamperIndex = Math.floor(parts[2].length / 2);
+  const replacement = parts[2][tamperIndex] === 'A' ? 'B' : 'A';
+  const tampered = `${parts[0]}.${parts[1]}.${parts[2].slice(0, tamperIndex)}${replacement}${parts[2].slice(tamperIndex + 1)}`;
   const badLicence = await api(base, '/api/license/verify', { method: 'POST', body: { license: tampered } });
   assert.equal(badLicence.status, 401);
   assert.equal(badLicence.data.error.code, 'invalid_license');
