@@ -1,0 +1,93 @@
+CrawlHalo Source-Available Evaluation License 1.0
+
+Copyright (c) 2026 CrawlHalo (the "Author"). All rights reserved.
+
+This repository, including its source code, object code, documentation, copy,
+design, and visual assets (the "Software"), is made available publicly for
+transparency and evaluation. It is NOT open-source software. Your use of the
+Software is governed by this license.
+
+1. PERMITTED USES
+
+Subject to the terms of this license, you may:
+
+  a. view and read the Software;
+  b. clone the repository and run the Software locally, privately, and
+     without charging others, for your own evaluation, testing, education,
+     or personal non-commercial study;
+  c. modify the Software locally for those permitted purposes.
+
+2. CONDITIONS AND RESTRICTIONS
+
+Except with the Author's prior written permission, you may NOT:
+
+  a. deploy, host, publish, distribute, or make the Software (or any
+     derivative of it) available to any third party, whether as a public
+     website, hosted service, software-as-a-service, download, fork,
+     package, or otherwise;
+  b. sell, resell, sublicense, rent, lease, or otherwise commercially
+     exploit the Software or any derivative of it, including offering
+     technical SEO crawls, site audits, or reports as a paid or ad-supported
+     service;
+  c. use the Software, or any derivative of it, to build or operate a
+     product or service that competes with CrawlHalo;
+  d. remove, disable, circumvent, obscure, or alter any payment
+     verification, licence validation, access control, or attribution
+     mechanism in the Software;
+  e. use the name "CrawlHalo", its logos, icons, copy, report templates, or
+     other brand assets in any product, service, or marketing material, or
+     in any way that suggests endorsement or affiliation;
+  f. distribute copies of the Software or derivatives to others, or grant
+     any rights in the Software to others.
+
+If you modify the Software for a permitted purpose, you must retain this
+license and all copyright notices, and your local modifications remain
+subject to these restrictions.
+
+3. THIRD-PARTY COMPONENTS
+
+The Software includes or depends on third-party components that remain under
+their own licenses, including qrcode-generator (MIT) bundled in
+public/js/vendor/qrcode.min.js and self-hosted font files. Nothing in this
+license limits your rights under, or the licensors' rights in, those
+components. Development tooling listed in package.json (for example
+wrangler, esbuild and qrcode-generator) is used under its respective
+licenses and is not relicensed by this document.
+
+4. NO WARRANTY
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, TITLE, AND NON-INFRINGEMENT. YOU BEAR ALL
+RISK ARISING FROM YOUR USE OF THE SOFTWARE. In particular, the Software
+performs automated analysis of websites, and its findings, scores, reports
+and outputs are informational only and may be incomplete or inaccurate.
+
+5. LIMITATION OF LIABILITY
+
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL THE
+AUTHOR OR COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT, OR OTHERWISE, ARISING
+FROM, OUT OF, OR IN CONNECTION WITH THE SOFTWARE OR YOUR USE OF IT,
+INCLUDING WITHOUT LIMITATION DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+CONSEQUENTIAL, OR PUNITIVE DAMAGES, OR LOST PROFITS, REVENUE, DATA, OR
+BITCOIN.
+
+6. TERMINATION
+
+Any use of the Software that breaches this license terminates your
+permission to use the Software immediately. On termination you must stop
+using the Software and delete all copies in your possession or control.
+Sections 2, 4, 5, 6 and 7 survive termination.
+
+7. GENERAL
+
+This license does not grant any trademark or brand rights. If any provision
+is held unenforceable, the remaining provisions remain in effect. The
+Software is licensed, not sold. To request permission for any use not
+permitted here (for example, commercial licensing or hosting), contact the
+Author through the repository's issue tracker or the contact details
+published on the CrawlHalo website.
+
+Note: this is a custom source-available license and is not legal advice.
+Have a qualified lawyer review it for your jurisdiction before relying on it.

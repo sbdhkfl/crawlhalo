@@ -1,0 +1,13 @@
+# Local development secrets for `wrangler dev` / `npm run dev`.
+# Quickest setup: `node scripts/generate-license-key.mjs --write-dev-vars`
+# (generates a fresh local signing key and writes .dev.vars for you).
+# Never commit .dev.vars or a production private key.
+LICENSE_PRIVATE_JWK_B64=replace-with-base64url-private-jwk
+LICENSE_PUBLIC_JWK_B64=replace-with-base64url-public-jwk
+# Optional local overrides:
+# TEST_BTC_USD=65000
+# ESPLORA_BASES=http://127.0.0.1:8788
+# ALLOW_PRIVATE_HOSTS=true
+# INVOICE_TTL_SECONDS=60
+# CHECK_INTERVAL_SECONDS=0
+# TEST_PAGE_CAP=50

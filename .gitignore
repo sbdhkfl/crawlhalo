@@ -1,0 +1,11 @@
+node_modules/
+.wrangler/
+.dev.vars
+.secrets/
+dist/
+coverage/
+test-results/
+backups/
+*.log
+.DS_Store
+Thumbs.db

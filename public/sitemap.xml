@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://sbdhkfl.github.io/crawlhalo/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://sbdhkfl.github.io/crawlhalo/app.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sbdhkfl.github.io/crawlhalo/terms.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://sbdhkfl.github.io/crawlhalo/privacy.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://sbdhkfl.github.io/crawlhalo/refunds.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.3</priority>
+  </url>
+</urlset>

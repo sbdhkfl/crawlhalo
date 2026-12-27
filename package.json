@@ -1,0 +1,29 @@
+{
+  "name": "crawlhalo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CrawlHalo — a pay-once technical SEO crawler with Bitcoin checkout and on-chain license delivery.",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --local --port 8787",
+    "dev:static": "node scripts/static-server.mjs",
+    "build:worker": "node scripts/build-worker.mjs",
+    "build:qr": "esbuild scripts/qr-entry.js --bundle --format=iife --minify --legal-comments=inline --outfile=public/js/vendor/qrcode.min.js",
+    "keys:generate": "node scripts/generate-license-key.mjs",
+    "db:local": "wrangler d1 execute crawlhalo-db --local --file=schema.sql",
+    "db:remote": "wrangler d1 execute crawlhalo-db --remote --file=schema.sql",
+    "test": "node --test tests/unit/*.test.mjs",
+    "test:integration": "node scripts/test-integration.mjs",
+    "test:ui": "node scripts/ui-smoke.mjs",
+    "test:all": "npm test && npm run test:integration",
+    "deploy": "npm run build:worker && wrangler deploy dist/worker.js"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "qrcode-generator": "^2.0.4",
+    "wrangler": "4.177.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — CrawlHalo</title>
+  <meta name="description" content="CrawlHalo privacy policy: what we store for Bitcoin orders and licences, what stays in your browser, and your choices.">
+  <meta name="theme-color" content="#06090e">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body class="page-legal">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="CrawlHalo home">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <circle cx="16" cy="16" r="11.4" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="52 20.2" transform="rotate(-58 16 16)"/>
+          <circle cx="16" cy="16" r="4.1" fill="currentColor"/>
+        </svg>
+        <span class="brand-name">Crawl<em>Halo</em></span>
+      </a>
+      <div class="header-actions">
+        <a class="btn btn-ghost btn-sm" href="index.html">Home</a>
+        <a class="btn btn-primary btn-sm" href="app.html">Open app</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="legal-shell" id="main">
+    <h1>Privacy Policy</h1>
+    <p class="legal-meta">Last updated: December 27, 2026</p>
+    <div class="legal-toc">
+      <a href="#short">Short version</a>
+      <a href="#collect">What we collect</a>
+      <a href="#browser">Stays in your browser</a>
+      <a href="#processors">Service providers</a>
+      <a href="#retention">Retention</a>
+      <a href="#rights">Your choices</a>
+    </div>
+
+    <div class="legal-body">
+      <h2 id="short">The short version</h2>
+      <ul>
+        <li>No account, no password, no card. We ask for an optional email only so you can recover a lost licence key.</li>
+        <li>No analytics, no advertising trackers, no third-party cookies, no fingerprinting.</li>
+        <li>We store the minimum needed to run Bitcoin orders, issue licences, prevent fraud, and enforce plan limits.</li>
+        <li>Reports and licence keys live in your browser's local storage. We do not store the pages you audit or the reports you generate.</li>
+      </ul>
+
+      <h2 id="collect">What we collect and why</h2>
+      <h3>Orders and payments</h3>
+      <p>When you create an invoice we store an order ID, plan, optional email, the USD price, BTC/USD rate, base and exact satoshi amounts, status, timestamps, and (once matched) the Bitcoin transaction ID and confirmation count. This is used to match your payment, issue your licence, handle expiry or support requests, and keep basic accounting records. Bitcoin transactions are public by design; we do not collect identity documents, wallet ownership proofs, or KYC data.</p>
+      <h3>Licences</h3>
+      <p>When an order is paid we store a licence ID, the signed licence key, the order it belongs to, plan, optional email, issue date, and a revoked flag. The API checks this record each time a licensed crawl, licence verification, or recovery request is made.</p>
+      <h3>Crawl usage counters</h3>
+      <p>To enforce the free 5-page limit and per-audit plan limits, we store a random usage ID (the scan ID or audit ID your browser generates), a principal (guest or licence ID), a page counter, the page limit, and a creation timestamp. Usage IDs are not linked to your identity by us and are not used for advertising.</p>
+      <h3>Technical logs</h3>
+      <p>Our infrastructure provider (Cloudflare) processes standard request data such as IP address, user agent, timestamps, and requested paths to deliver and secure the service, under its own terms. We do not sell or share this data, and we do not use it to build profiles.</p>
+
+      <h2 id="browser">What stays in your browser</h2>
+      <p>Your browser stores the following in local storage on this device only:</p>
+      <ul>
+        <li><strong>Licence key and cached licence details</strong> — so the app works without you re-entering the key each visit.</li>
+        <li><strong>Your last checkout order ID and optional recovery email</strong> — so you can resume an order or recover a key.</li>
+        <li><strong>Your last audit report</strong> — so you can reopen it from the start screen.</li>
+        <li><strong>Agency and client names</strong> (Agency licence only) — used to brand printed/PDF reports on your device.</li>
+      </ul>
+      <p>You can clear this at any time by removing the licence in the app's licence dialog or clearing site data in your browser. Local storage is not sent to us, except that the app sends your licence key when you activate it or run licensed crawls, and sends the order ID when you resume an order.</p>
+
+      <h2 id="processors">Service providers and third parties</h2>
+      <ul>
+        <li><strong>Cloudflare</strong> — hosts the API worker and the D1 database that stores orders, licences, and usage counters.</li>
+        <li><strong>GitHub / GitHub Pages</strong> — hosts the static website and the public issue tracker. Support requests you post there are public; do not include your licence key or private information.</li>
+        <li><strong>Public Bitcoin data providers</strong> — to detect payments we query public blockchain explorers (currently mempool.space, with blockstream.info as a fallback) by the CrawlHalo receiving address and transaction IDs. To convert USD prices we query public rate sources (CoinGecko, Kraken, Coinbase). We send no personal data to these providers.</li>
+        <li><strong>Websites you audit</strong> — the API fetches the URLs you submit. Those servers see a request from our crawler's user agent and our worker's network address, just as any visitor would. We do not store the pages or responses after returning the extracted facts to your browser.</li>
+      </ul>
+
+      <h2 id="retention">How long we keep data</h2>
+      <p>Order and licence records are kept while the licence is active and afterwards as needed for refunds, fraud prevention, and basic accounting. Usage counters are short-lived operational records and may be pruned periodically. Local storage stays on your device until you remove it. Blockchain data cannot be deleted by anyone.</p>
+
+      <h2 id="rights">Your choices and rights</h2>
+      <p>You can ask us to access, correct, or delete the personal data linked to your order (for example, your recovery email), or to object to processing. Because we only hold data tied to an order ID and optional email, please include the order ID in your request. If you lose your order ID, we may be unable to locate your record. We may need to keep limited records where the law requires it, or to keep a licence revoked after a refund. Depending on where you live, you may also have the right to complain to your local data protection authority.</p>
+      <p>To make a request, open an issue at <a href="https://github.com/sbdhkfl/crawlhalo/issues" target="_blank" rel="noopener">github.com/sbdhkfl/crawlhalo/issues</a>. Never post your licence key or transaction details publicly — ask for a private contact channel first.</p>
+
+      <h2>Children</h2>
+      <p>CrawlHalo is a business tool and is not directed at children. We do not knowingly collect data from anyone under 16.</p>
+
+      <h2>International transfers</h2>
+      <p>Our infrastructure providers may process data in countries other than yours (for example, Cloudflare's global network). Where required, we rely on their standard contractual safeguards.</p>
+
+      <h2>Changes</h2>
+      <p>If we change this policy, we will update the date above. Material changes will be noted in the public repository.</p>
+
+      <div class="legal-callout">This policy is a plain-language template for a small independent product and is not legal advice. Before operating at scale in a regulated jurisdiction, have a qualified professional review it against the laws that apply to you (for example, GDPR, UK GDPR, CCPA/CPRA, or ePrivacy rules).</div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:0;padding-top:0">
+        <span>© <span id="year">2026</span> CrawlHalo. Not affiliated with Ahrefs, Semrush, or Screaming Frog.</span>
+        <span><a href="index.html">Home</a> · <a href="terms.html">Terms</a> · <a href="refunds.html">Refunds</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/landing.js"></script>
+</body>
+</html>

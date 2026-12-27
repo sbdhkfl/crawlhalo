@@ -1,0 +1,13 @@
+{
+  "name": "CrawlHalo — Technical SEO Audits",
+  "short_name": "CrawlHalo",
+  "description": "Pay-once technical SEO crawler with Bitcoin checkout.",
+  "start_url": "./app.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#06090e",
+  "theme_color": "#06090e",
+  "icons": [
+    { "src": "assets/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

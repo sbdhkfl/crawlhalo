@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CrawlHalo — Run a technical SEO audit</title>
+  <meta name="description" content="Run a technical SEO crawl of any site: 42 checks, prioritized fixes, and CSV, JSON and white-label PDF reports. Free 5-page scan, lifetime licences from $29.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#06090e">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body class="page-app">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="app-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="CrawlHalo home">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <circle cx="16" cy="16" r="11.4" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="52 20.2" transform="rotate(-58 16 16)"/>
+          <circle cx="16" cy="16" r="4.1" fill="currentColor"/>
+        </svg>
+        <span class="brand-name">Crawl<em>Halo</em></span>
+      </a>
+      <div class="app-header-actions">
+        <button class="license-pill" id="licensePill" type="button" title="Manage licence">
+          <span class="pill-dot"></span>
+          <span id="licensePillText">Free scan · 5 pages</span>
+        </button>
+        <a class="btn btn-primary btn-sm" id="buyBtn" href="checkout.html">Buy licence</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-shell" id="main">
+    <!-- START VIEW -->
+    <section id="startView">
+      <div class="start-grid">
+        <div class="start-copy">
+          <span class="eyebrow">The audit console</span>
+          <h1>Crawl any site.<br><em>See what's broken.</em></h1>
+          <p>Point CrawlHalo at any public website. It crawls internal pages, runs 42 technical SEO checks, and turns the mess into a prioritized list your team can actually fix.</p>
+
+          <div class="audit-form-card">
+            <label for="urlInput">Site URL to audit</label>
+            <div class="url-row">
+              <input class="input" id="urlInput" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="example.com" aria-describedby="urlHint">
+              <button class="btn btn-primary" id="startAuditBtn" type="button">Run audit <span class="arrow">→</span></button>
+            </div>
+            <div class="quick-sites">
+              <span>Try a sample:</span>
+              <button class="quick-site" type="button" data-site="example.com">example.com</button>
+              <button class="quick-site" type="button" data-site="www.iana.org">iana.org</button>
+              <button class="quick-site" type="button" data-site="web.dev">web.dev</button>
+            </div>
+
+            <div class="options-row">
+              <div class="mini-field">
+                <label for="maxPagesSelect">Pages to crawl</label>
+                <select class="select" id="maxPagesSelect"></select>
+              </div>
+              <span class="plan-usage-note" id="planUsageNote">Free scan · 5 pages per audit</span>
+            </div>
+
+            <div class="error-box" id="startError" role="alert" hidden></div>
+
+            <div class="audit-form-foot">
+              <span id="crawlFootnote">We fetch pages from your start URL and follow internal links on the same domain.</span>
+              <a href="index.html#checks" target="_blank" rel="noopener">What gets checked?</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="start-side">
+          <div class="side-panel plan-panel" id="planPanel"></div>
+
+          <div class="side-panel">
+            <h3>How the crawl works</h3>
+            <ol class="step-list-compact">
+              <li><b>1</b><span>We fetch your start URL, read its internal links, and queue pages on the same domain breadth-first, up to your page limit.</span></li>
+              <li><b>2</b><span>Every page is checked live for status codes, redirects, indexability, canonicals, titles, meta, headings, content depth, images, links, speed, security headers, structured data and social tags.</span></li>
+              <li><b>3</b><span>You get a scored, prioritized report in your browser with CSV, JSON and print-ready PDF exports. Keep the tab open while the crawl runs.</span></li>
+            </ol>
+          </div>
+
+          <div class="side-panel" id="lastAuditPanel" hidden>
+            <h3>Your last audit</h3>
+            <p class="muted" id="lastAuditText" style="margin:0 0 14px;font-size:13px;line-height:1.6"></p>
+            <button class="btn btn-secondary btn-sm" id="openLastAuditBtn" type="button">Open last report</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROGRESS VIEW -->
+    <section id="progressView" hidden>
+      <div class="progress-card">
+        <div class="progress-head">
+          <div>
+            <h2 id="progressTitle">Crawling your site…</h2>
+            <p id="progressSubtitle">Fetching pages and running checks. Keep this tab open.</p>
+          </div>
+          <span class="tag tag-lime" id="progressPlanTag">Free scan</span>
+        </div>
+        <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="progress-stats">
+          <div class="progress-stat"><span>Pages crawled</span><b id="statCrawled">0</b></div>
+          <div class="progress-stat"><span>In queue</span><b id="statQueued">0</b></div>
+          <div class="progress-stat"><span>Fetch errors</span><b id="statFailed">0</b></div>
+        </div>
+        <div class="progress-log" id="progressLog" aria-live="polite"></div>
+        <div class="progress-actions">
+          <button class="btn btn-secondary" id="cancelAuditBtn" type="button">Cancel crawl</button>
+          <span class="plan-usage-note" id="progressNote" style="padding-bottom:0"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- REPORT VIEW -->
+    <section id="reportView" hidden>
+      <div class="upgrade-banner" id="upgradeBanner" hidden>
+        <p id="upgradeBannerText"></p>
+        <div class="upgrade-banner-actions" id="upgradeBannerActions">
+          <a class="btn btn-primary btn-sm" href="checkout.html?plan=solo">Get Solo — $29</a>
+          <a class="btn btn-secondary btn-sm" href="checkout.html?plan=agency">Agency — $79</a>
+        </div>
+      </div>
+
+      <div class="report-top">
+        <div class="report-title">
+          <span class="eyebrow" id="reportEyebrow">Technical SEO audit</span>
+          <h1 id="reportSiteTitle">example.com</h1>
+          <div class="report-meta">
+            <span id="reportDate"></span>
+            <span id="reportPagesMeta"></span>
+            <span id="reportChecksMeta"></span>
+            <span id="reportPlanMeta"></span>
+          </div>
+        </div>
+        <div class="report-actions">
+          <button class="btn btn-secondary btn-sm" id="newAuditBtn" type="button">New audit</button>
+          <button class="btn btn-secondary btn-sm" id="exportCsvBtn" type="button" title="Download every issue as a spreadsheet">CSV</button>
+          <button class="btn btn-secondary btn-sm" id="exportJsonBtn" type="button" title="Download the full report as JSON">JSON</button>
+          <button class="btn btn-primary btn-sm" id="printBtn" type="button">Print / PDF report</button>
+        </div>
+      </div>
+
+      <div class="report-hero">
+        <div class="score-card" id="scoreCard"></div>
+        <div class="stat-grid" id="statGrid"></div>
+      </div>
+      <div class="severity-row" id="severityRow"></div>
+
+      <div class="branding-fields" id="brandingFields" hidden>
+        <div class="field-inline">
+          <label for="agencyNameInput">Agency name (shown on PDF report)</label>
+          <input class="input" id="agencyNameInput" type="text" maxlength="80" placeholder="Your agency or freelance name" autocomplete="organization">
+        </div>
+        <div class="field-inline">
+          <label for="clientNameInput">Client name</label>
+          <input class="input" id="clientNameInput" type="text" maxlength="80" placeholder="Client or project name" autocomplete="off">
+        </div>
+        <p class="form-hint" style="flex-basis:100%;margin:0">Agency licence: adding an agency name removes CrawlHalo branding from the printed / PDF report. Your inputs stay in this browser.</p>
+      </div>
+
+      <div class="report-tabs" role="tablist" aria-label="Report sections">
+        <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-tab="overview">Overview</button>
+        <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="issues">Issues<span class="tab-count" id="issuesCount">0</span></button>
+        <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="pages">Pages<span class="tab-count" id="pagesCount">0</span></button>
+      </div>
+
+      <section id="tab-overview" role="tabpanel">
+        <div class="overview-grid">
+          <div style="display:flex;flex-direction:column;gap:16px;min-width:0">
+            <div class="panel-card">
+              <h3>Fix these first</h3>
+              <div class="priority-list" id="priorityList"></div>
+            </div>
+            <div class="panel-card">
+              <h3>Issues by category</h3>
+              <div class="category-bars" id="categoryBars"></div>
+            </div>
+          </div>
+          <div class="panel-card">
+            <h3>Site details</h3>
+            <dl class="kv-list" id="overviewKv"></dl>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-issues" role="tabpanel" hidden>
+        <div class="filter-bar">
+          <div class="filter-chips" id="severityChips"></div>
+          <input class="input search-input" id="issueSearch" type="search" placeholder="Search issues, URLs, fixes…" aria-label="Search issues">
+          <select class="select" id="categoryFilter" aria-label="Filter issues by category"></select>
+        </div>
+        <div class="filter-bar" id="issueScopeBar" hidden style="margin-top:-6px">
+          <span class="muted" style="font-size:12.5px">Showing one check:</span>
+          <button class="filter-chip active" id="clearCheckFilter" type="button"><span id="checkFilterLabel"></span> &nbsp;✕</button>
+        </div>
+        <div class="issue-list" id="issueList"></div>
+      </section>
+
+      <section id="tab-pages" role="tabpanel" hidden>
+        <div class="filter-bar">
+          <input class="input search-input" id="pageSearch" type="search" placeholder="Search pages by URL or title…" aria-label="Search pages">
+          <select class="select" id="pageStatusFilter" aria-label="Filter pages">
+            <option value="all">All pages</option>
+            <option value="issues">With issues</option>
+            <option value="clean">No issues</option>
+            <option value="errors">Fetch / HTTP errors</option>
+            <option value="redirects">Redirects &amp; aliases</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th data-sort="url" data-label="Page" title="Sort by URL">Page</th>
+                <th data-sort="status" data-label="Status" title="Sort by HTTP status">Status</th>
+                <th data-sort="score" data-label="Score" title="Sort by page score">Score</th>
+                <th data-sort="issueCount" data-label="Issues" title="Sort by issue count">Issues</th>
+                <th data-sort="wordCount" data-label="Words" title="Sort by word count">Words</th>
+                <th data-sort="responseTimeMs" data-label="Response" title="Sort by response time">Response</th>
+                <th data-sort="title" data-label="Title / error" title="Sort by title">Title / error</th>
+              </tr>
+            </thead>
+            <tbody id="pagesBody"></tbody>
+          </table>
+        </div>
+        <div class="page-controls">
+          <span id="pagesShown"></span>
+          <div class="btns">
+            <button class="btn btn-secondary btn-sm" id="pagesPrevBtn" type="button">Prev</button>
+            <button class="btn btn-secondary btn-sm" id="pagesNextBtn" type="button">Next</button>
+          </div>
+        </div>
+      </section>
+
+      <p class="price-footnote" style="margin-top:38px;text-align:left">
+        Reports are generated in your browser and saved locally on this device. Crawled pages are fetched by the CrawlHalo API and are not stored after the response. <a href="privacy.html" style="color:var(--text-soft);text-decoration:underline;text-underline-offset:3px">Privacy</a>.
+      </p>
+    </section>
+  </main>
+
+  <footer style="border-top:1px solid var(--line);padding:22px 0">
+    <div class="container" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;color:var(--muted);font-size:12px">
+      <span>© <span id="year">2026</span> CrawlHalo · Pay once. No renewal.</span>
+      <div style="display:flex;flex-wrap:wrap;gap:16px">
+        <a href="index.html" style="color:var(--text-soft)">Home</a>
+        <a href="checkout.html" style="color:var(--text-soft)">Pricing</a>
+        <a href="https://github.com/sbdhkfl/crawlhalo/issues" target="_blank" rel="noopener" style="color:var(--text-soft)">Support</a>
+        <a href="terms.html" style="color:var(--text-soft)">Terms</a>
+        <a href="privacy.html" style="color:var(--text-soft)">Privacy</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- LICENSE DIALOG -->
+  <dialog class="dialog" id="licenseDialog" aria-labelledby="licenseDialogTitle">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <div>
+          <h2 id="licenseDialogTitle">Your licence</h2>
+          <p>Activate a lifetime licence key on this browser to unlock full crawls.</p>
+        </div>
+        <button class="dialog-close" id="closeLicenseBtn" type="button" aria-label="Close licence dialog">×</button>
+      </div>
+
+      <div class="license-status-card" id="licenseStatusCard" hidden>
+        <div>
+          <b id="licenseStatusTitle">Solo licence</b>
+          <span id="licenseStatusDetail"></span>
+        </div>
+        <span class="tag tag-lime">Active</span>
+      </div>
+
+      <div class="form-field">
+        <label for="licenseInput">Licence key</label>
+        <textarea class="license-text" id="licenseInput" rows="4" spellcheck="false" autocomplete="off" placeholder="CHL1.…" aria-label="Licence key"></textarea>
+        <p class="form-hint">Your key is stored only in this browser. It is checked against the CrawlHalo public key and verified with the API. Never post your key publicly.</p>
+      </div>
+
+      <div class="form-error" id="licenseError" role="alert" hidden></div>
+
+      <div class="dialog-actions">
+        <button class="btn btn-primary" id="activateLicenseBtn" type="button">Activate licence</button>
+        <button class="btn btn-secondary" id="removeLicenseBtn" type="button" hidden>Remove from this browser</button>
+      </div>
+
+      <div class="dialog-links">
+        <a href="checkout.html" id="buyInDialogLink">Buy a licence</a>
+        <a href="checkout.html?recover=1#recover">Recover a lost key</a>
+        <a href="index.html#faq" target="_blank" rel="noopener">Licence FAQ</a>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

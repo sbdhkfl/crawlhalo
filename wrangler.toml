@@ -1,0 +1,23 @@
+name = "crawlhalo"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+preview_urls = false
+
+[vars]
+# Static site origin(s). "*" is safe for this API: it is public, token-based, and uses no cookies.
+# To restrict browser CORS, replace with a comma-separated list, e.g. "https://sbdhkfl.github.io".
+BTC_ADDRESS = "bc1qah8knkscfxfv6r3cuwfz40a4mx8hhfufxf0jue"
+ALLOWED_ORIGINS = "*"
+SUPPORT_URL = "https://github.com/sbdhkfl/crawlhalo/issues"
+LICENSE_PUBLIC_JWK_B64 = "eyJrdHkiOiJFQyIsIngiOiJ0aFNpTXBHLUVsMm43SmZzV2NxcXNRNGM1N3lQU1ZFY1A4RVVpWndCYTZFIiwieSI6InVuLTNLOXNNMEk2YTJEQ2hLVmpWLTdlQWVVY0p3RjlRclRVQndzZV96aVkiLCJjcnYiOiJQLTI1NiJ9"
+ESPLORA_BASES = "https://mempool.space/api,https://blockstream.info/api"
+INVOICE_TTL_SECONDS = "3600"
+CHECK_INTERVAL_SECONDS = "5"
+VERIFY_WINDOW_SECONDS = "86400"
+REQUIRED_CONFIRMATIONS = "1"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "crawlhalo-db"
+database_id = "b60bbce8-b647-484e-bf8d-d41e28b5af2f"

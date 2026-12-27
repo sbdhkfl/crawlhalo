@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terms of Service — CrawlHalo</title>
+  <meta name="description" content="CrawlHalo terms of service: lifetime licence, Bitcoin payments, acceptable use, and disclaimers.">
+  <meta name="theme-color" content="#06090e">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body class="page-legal">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="CrawlHalo home">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <circle cx="16" cy="16" r="11.4" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="52 20.2" transform="rotate(-58 16 16)"/>
+          <circle cx="16" cy="16" r="4.1" fill="currentColor"/>
+        </svg>
+        <span class="brand-name">Crawl<em>Halo</em></span>
+      </a>
+      <div class="header-actions">
+        <a class="btn btn-ghost btn-sm" href="index.html">Home</a>
+        <a class="btn btn-primary btn-sm" href="app.html">Open app</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="legal-shell" id="main">
+    <h1>Terms of Service</h1>
+    <p class="legal-meta">Last updated: December 27, 2026</p>
+    <div class="legal-toc">
+      <a href="#licence">Licence</a>
+      <a href="#payment">Payment</a>
+      <a href="#refunds">Refunds</a>
+      <a href="#acceptable-use">Acceptable use</a>
+      <a href="#disclaimer">Disclaimer</a>
+      <a href="#contact">Contact</a>
+    </div>
+
+    <div class="legal-body">
+      <p>These terms cover your use of CrawlHalo — the website, the audit app, and the API behind it (together, “CrawlHalo”, “we”, “us”). By buying a licence or using the free scan you agree to them. If you do not agree, do not use CrawlHalo.</p>
+
+      <div class="legal-callout">Plain-language summary: buy once, get a licence key, crawl sites you are allowed to crawl, don't abuse the service or resell keys, and ask for a refund within 14 days if it is not for you. The full text below is what applies.</div>
+
+      <h2 id="licence">1. What you buy</h2>
+      <p>CrawlHalo is software you access through your browser. A licence gives you a non-exclusive, non-transferable right to use the CrawlHalo app and API for the plan you purchased:</p>
+      <ul>
+        <li><strong>Solo ($29, one-time):</strong> audits of up to 250 pages each, unlimited audits, for you or your own business or clients' sites that you personally manage. Solo is intended for one person.</li>
+        <li><strong>Agency ($79, one-time):</strong> audits of up to 1,000 pages each, unlimited audits, white-label client reports, and permission to use CrawlHalo in commercial work you deliver to clients.</li>
+      </ul>
+      <p>“Lifetime” means for as long as CrawlHalo's current major version (v1) is operated and maintained by us, and includes maintenance updates to that version. It does not guarantee that the service will run forever, that every future version will be free, or that third-party sites, search engines, or hosting providers will keep behaving as they do today. If we discontinue v1, we will make reasonable efforts to give licence holders notice and, where practical, an export or a way to keep using the audit engine.</p>
+      <p>Your licence key is a signed token. It is issued to the order it was purchased with. You are responsible for keeping it safe; anyone who has the key can use it until it is revoked. Do not publish your key, share it publicly, or resell it. We may revoke a key if it was obtained fraudulently, if a payment is reversed or refunded, or if these terms are seriously breached.</p>
+
+      <h2 id="payment">2. Bitcoin payments</h2>
+      <ul>
+        <li>Prices are listed in US dollars. At checkout we convert the USD price to an exact Bitcoin amount using live market rates from public sources and lock that quote to your invoice for 60 minutes.</li>
+        <li>Each invoice includes a small, unique satoshi offset (the last few sats) so we can match your payment to your order automatically. You must send the <strong>exact amount</strong> shown to the Bitcoin address shown, in a single on-chain Bitcoin transaction.</li>
+        <li>Orders are fulfilled automatically after the transaction receives the required number of confirmations (currently 1) on the Bitcoin network. Mempool (unconfirmed) transactions are marked “confirming” and do not unlock a licence.</li>
+        <li>You are responsible for network fees charged by your wallet and for any fees or amount changes imposed by an exchange withdrawal. Underpayments, overpayments, or batched/consolidated withdrawals may not match automatically and may require support to resolve manually.</li>
+        <li>Invoices expire after 60 minutes. If you pay an expired invoice, we still watch it for 24 hours; if it confirms in that window the order is fulfilled. Later payments can be resolved manually with support, but are not guaranteed.</li>
+        <li>Bitcoin payments are final and public on the blockchain. We do not process chargebacks, do not hold custody of your funds beyond the receiving address, and do not offer fiat payment rails.</li>
+        <li>Because Bitcoin's price moves, the USD value at the moment of payment differs from the value at invoice creation. The sats you send are fixed by the invoice; you bear short-term exchange-rate movement between quote and payment within the 60-minute window.</li>
+      </ul>
+
+      <h2 id="refunds">3. Refunds</h2>
+      <p>We offer a 14-day money-back guarantee on first-time licence purchases. See the <a href="refunds.html">Refund Policy</a> for how to request one. Refunds are paid in Bitcoin and the licence key for the refunded order is revoked. Nothing in these terms limits rights you have under mandatory consumer law where you live.</p>
+
+      <h2 id="acceptable-use">4. Acceptable use</h2>
+      <p>CrawlHalo fetches pages over the public internet at your direction. You may only crawl sites you own or have permission to audit (for example, a client's site as part of your work, or a site whose terms permit automated access). You agree not to use CrawlHalo to:</p>
+      <ul>
+        <li>crawl sites you are not authorised to test, or ignore access controls, login walls, or paywalls;</li>
+        <li>attack, overload, or disrupt a server, or attempt to bypass rate limits, blocklists, or network restrictions;</li>
+        <li>crawl private, internal, or local network addresses (CrawlHalo blocks these at the API level);</li>
+        <li>resell, sublicense, or redistribute the CrawlHalo software, API, or licence keys without our written permission (delivering reports to your own clients under the Agency licence is allowed);</li>
+        <li>reverse engineer, scrape, or copy the CrawlHalo service to build a competing product or bypass licence verification;</li>
+        <li>break any applicable law, including data protection, computer misuse, and spam laws.</li>
+      </ul>
+      <p>CrawlHalo crawls politely and sequentially — one page at a time, at a normal browser pace, with a clear user agent. It does not obey robots.txt directives to skip pages; rather, as a technical SEO tool it reads robots.txt and reports issues to you (for example, if robots.txt blocks all crawlers or is missing). You decide which URLs to send and are responsible for respecting robots.txt, site terms, and the law when you use the tool.</p>
+
+      <h2 id="disclaimer">5. Audit results, no warranties</h2>
+      <ul>
+        <li>CrawlHalo runs 42 automated technical checks on server-rendered HTML. It does not render JavaScript, execute page scripts, audit backlinks, track rankings, or guarantee search-engine results.</li>
+        <li>Scores, severity levels, and recommendations are heuristics meant to guide human judgement. They may contain false positives or miss issues; they are not professional SEO, legal, security, or accessibility advice.</li>
+        <li>The site and service are provided “as is” and “as available”. To the fullest extent permitted by law, we disclaim implied warranties of merchantability, fitness for a particular purpose, and non-infringement, and we do not warrant uninterrupted or error-free operation.</li>
+        <li>To the fullest extent permitted by law, our total liability arising out of or relating to CrawlHalo is limited to the amount you paid for your licence (or $29 if you used only the free scan). We are not liable for indirect, incidental, special, or consequential damages, lost profits, lost data, or lost rankings.</li>
+      </ul>
+
+      <h2>6. Availability and changes</h2>
+      <p>We aim to keep the API and app available, but we do not promise any uptime. Maintenance, Cloudflare incidents, blockchain explorer outages, or price-feed failures may interrupt service. We may improve, change, or discontinue features of v1 as long as the core paid capability remains substantially available. If we make material changes to these terms, we will update the date above and, where reasonable, note it in the public repository.</p>
+
+      <h2>7. Third-party names</h2>
+      <p>Comparative pricing mentioned on our website refers to third-party products (such as Ahrefs, Semrush, and Screaming Frog) that are not affiliated with us and whose names and prices may change. We are not endorsed by or affiliated with them.</p>
+
+      <h2>8. General</h2>
+      <p>If any part of these terms is found unenforceable, the rest stays in effect. A failure to enforce a provision is not a waiver. These terms, together with the Privacy Policy and Refund Policy, are the entire agreement between you and CrawlHalo about the service. Questions about these terms can be sent through our <a href="https://github.com/sbdhkfl/crawlhalo/issues" target="_blank" rel="noopener">support tracker</a>.</p>
+
+      <div class="legal-callout">These terms are a plain-language template prepared for a small independent software product; they are not legal advice. If you operate CrawlHalo as a business in a regulated jurisdiction, have a qualified lawyer review and adapt them (including consumer, tax, and data-protection rules) before relying on them.</div>
+
+      <h2 id="contact">9. Contact</h2>
+      <p>Support: <a href="https://github.com/sbdhkfl/crawlhalo/issues" target="_blank" rel="noopener">github.com/sbdhkfl/crawlhalo/issues</a><br>Source code: <a href="https://github.com/sbdhkfl/crawlhalo" target="_blank" rel="noopener">github.com/sbdhkfl/crawlhalo</a></p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:0;padding-top:0">
+        <span>© <span id="year">2026</span> CrawlHalo. Not affiliated with Ahrefs, Semrush, or Screaming Frog.</span>
+        <span><a href="index.html">Home</a> · <a href="privacy.html">Privacy</a> · <a href="refunds.html">Refunds</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/landing.js"></script>
+</body>
+</html>

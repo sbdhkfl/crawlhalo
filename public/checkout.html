@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout — CrawlHalo</title>
+  <meta name="description" content="Buy a lifetime CrawlHalo licence with one Bitcoin payment. No account, no subscription.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#06090e">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body class="page-checkout">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="CrawlHalo home">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <circle cx="16" cy="16" r="11.4" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="52 20.2" transform="rotate(-58 16 16)"/>
+          <circle cx="16" cy="16" r="4.1" fill="currentColor"/>
+        </svg>
+        <span class="brand-name">Crawl<em>Halo</em></span>
+      </a>
+      <div class="header-actions">
+        <span class="tag tag-orange">Bitcoin only · No account</span>
+        <a class="btn btn-ghost btn-sm" href="index.html">Back to site</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="checkout-shell" id="main">
+    <div class="checkout-top">
+      <a class="back-link" href="index.html">← Back to CrawlHalo</a>
+      <div class="checkout-steps" aria-label="Checkout progress">
+        <span class="checkout-step active" id="stepChoose"><b>1</b>Choose plan</span>
+        <span class="checkout-step-sep"></span>
+        <span class="checkout-step" id="stepPay"><b>2</b>Send BTC</span>
+        <span class="checkout-step-sep"></span>
+        <span class="checkout-step" id="stepLicense"><b>3</b>Get licence</span>
+      </div>
+    </div>
+
+    <!-- STEP 1: CHOOSE PLAN -->
+    <section id="chooseView">
+      <div class="checkout-heading">
+        <span class="eyebrow">Checkout</span>
+        <h1>One payment. <em>No renewals.</em></h1>
+        <p>Pick a licence, send Bitcoin once, and get your key automatically after one confirmation. No account, no auto-renewal, no card details.</p>
+      </div>
+
+      <div class="checkout-grid">
+        <form class="panel" id="chooseForm" novalidate>
+          <div class="panel-head">
+            <div>
+              <h2>1. Choose your licence</h2>
+              <p>Both licences are one-time payments. Unlimited audits. Lifetime v1 updates.</p>
+            </div>
+          </div>
+          <div class="plan-options" id="planOptions" role="radiogroup" aria-label="Licence plan"></div>
+
+          <div class="form-field" style="margin-top:22px">
+            <label for="emailInput">Email for licence recovery <span class="optional">(optional)</span></label>
+            <input class="input" id="emailInput" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@company.com" maxlength="254">
+            <p class="form-hint">We only use this with your order ID to recover a lost key. No newsletter, no account, no marketing.</p>
+          </div>
+
+          <div class="form-error" id="chooseError" role="alert" hidden></div>
+
+          <button class="btn btn-primary btn-lg btn-block" id="createOrderBtn" type="submit" style="margin-top:18px">Create Bitcoin invoice <span class="arrow">→</span></button>
+
+          <div style="text-align:center;margin-top:14px">
+            <a class="back-link" id="resumeOrderLink" href="#" hidden>You have a recent order — resume checkout →</a>
+          </div>
+
+          <ul class="trust-list">
+            <li>
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>On-chain Bitcoin only. Your invoice locks the USD price for 60 minutes.</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Licence issued automatically after 1 confirmation — usually within 10–60 minutes.</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>14-day money-back guarantee. No subscription to cancel, ever.</span>
+            </li>
+          </ul>
+        </form>
+
+        <aside class="panel" aria-label="Order summary">
+          <div class="panel-head">
+            <div>
+              <h2>Order summary</h2>
+              <p>Paid once. No renewals.</p>
+            </div>
+          </div>
+          <div class="summary-line"><span>Licence</span><b id="summaryPlan">Solo</b></div>
+          <div class="summary-line"><span>Audit limit</span><b id="summaryLimit">250 pages</b></div>
+          <div class="summary-line"><span>Billing</span><b>One-time · no renewal</b></div>
+          <div class="summary-line"><span>Delivery</span><b>Instant after 1 confirmation</b></div>
+          <ul class="price-list" id="summaryFeatures" style="margin-top:20px;margin-bottom:6px"></ul>
+          <div class="trust-list" style="border-top:1px solid var(--line);padding-top:18px">
+            <p class="form-hint" style="margin:0">Bitcoin price is locked when you create the invoice. Network fees are paid by your wallet, not added by us.</p>
+          </div>
+          <div class="summary-total">
+            <span>Total today</span>
+            <div>
+              <b id="summaryPrice">$29</b>
+              <small>one-time · paid in BTC at live rate</small>
+            </div>
+          </div>
+          <div style="margin-top:20px;padding-top:18px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+            <span class="muted" style="font-size:12.5px">Already bought a licence?</span>
+            <a class="btn btn-secondary btn-sm" href="#recover" id="recoverLink">Recover it</a>
+          </div>
+        </aside>
+      </div>
+
+      <section class="recovery-card" id="recover" aria-labelledby="recoverTitle">
+        <h2 id="recoverTitle">Already purchased? Recover your licence</h2>
+        <p>Enter the order ID from your receipt and the email you used at checkout. If you did not add an email, use the “Resume checkout” link on this device or the licence key you saved at purchase.</p>
+        <form class="recovery-form" id="recoverForm" novalidate>
+          <div class="form-field">
+            <label for="recoverOrderId">Order ID</label>
+            <input class="input mono" id="recoverOrderId" name="orderId" type="text" autocomplete="off" spellcheck="false" placeholder="32-character order ID" maxlength="64">
+          </div>
+          <div class="form-field">
+            <label for="recoverEmail">Checkout email</label>
+            <input class="input" id="recoverEmail" name="email" type="email" autocomplete="email" placeholder="you@company.com" maxlength="254">
+          </div>
+          <button class="btn btn-secondary" id="recoverBtn" type="submit">Recover key</button>
+        </form>
+        <div class="form-error" id="recoverMessage" role="alert" hidden></div>
+        <div class="recovery-result" id="recoverResult" hidden>
+          <span class="copy-label">Recovered licence key</span>
+          <textarea class="license-text" id="recoveredLicense" readonly spellcheck="false" aria-label="Recovered licence key"></textarea>
+          <div class="success-actions" style="margin-bottom:0">
+            <button class="btn btn-secondary btn-sm" id="copyRecoveredBtn" type="button">Copy key</button>
+            <a class="btn btn-primary btn-sm" href="app.html">Open the app <span class="arrow">→</span></a>
+          </div>
+          <p class="form-hint" id="recoverHint" style="margin-top:10px">Paste this key in the app's licence dialog if it is not already active in this browser.</p>
+        </div>
+      </section>
+    </section>
+
+    <!-- STEP 2/3: PAYMENT AND DELIVERY -->
+    <section id="orderView" hidden>
+      <div class="checkout-heading">
+        <span class="eyebrow" id="orderEyebrow">Step 2 of 3 · Send Bitcoin</span>
+        <h1 id="orderHeading">Send Bitcoin to unlock CrawlHalo.</h1>
+        <p id="orderSubheading">Send the exact amount below in one on-chain transaction. Keep this page open — your licence appears here automatically after one confirmation.</p>
+      </div>
+
+      <div class="invoice-layout">
+        <div>
+          <!-- INVOICE -->
+          <section class="invoice-card" id="invoicePanel" aria-live="polite">
+            <div class="invoice-status-row">
+              <span class="status-badge pending" id="statusBadge"><span class="pulse-dot"></span><span id="statusText">Awaiting payment</span></span>
+              <span class="countdown" id="countdown">Invoice expires in 60:00</span>
+            </div>
+
+            <div class="amount-display">
+              <div class="amount-sats"><span id="amountSats">0</span><small>sats</small></div>
+              <div class="amount-usd">≈ <b id="amountUsd">$0</b> at <span id="btcRate">—</span> BTC/USD · <span id="orderPlanLabel">Solo</span> lifetime licence</div>
+            </div>
+
+            <div class="invoice-main">
+              <div>
+                <div class="qr-box">
+                  <svg id="qrSvg" role="img" aria-label="Bitcoin payment QR code" xmlns="http://www.w3.org/2000/svg"></svg>
+                  <p class="qr-caption">Scan with any Bitcoin wallet</p>
+                </div>
+              </div>
+              <div class="copy-fields">
+                <div>
+                  <span class="copy-label">Bitcoin address (Bitcoin mainnet)</span>
+                  <div class="copy-field">
+                    <code id="addressValue">—</code>
+                    <button class="copy-btn" type="button" data-copy-target="addressValue">Copy</button>
+                  </div>
+                </div>
+                <div>
+                  <span class="copy-label">Exact amount in sats</span>
+                  <div class="copy-field">
+                    <code id="satsValue">—</code>
+                    <button class="copy-btn" type="button" data-copy-target="satsValue">Copy</button>
+                  </div>
+                </div>
+                <div>
+                  <span class="copy-label">Exact amount in BTC</span>
+                  <div class="copy-field">
+                    <code id="btcValue">—</code>
+                    <button class="copy-btn" type="button" data-copy-target="btcValue">Copy</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="invoice-message" id="invoiceMessage" role="status" hidden></div>
+            <div class="tx-box" id="txBox" hidden>
+              Transaction seen: <a id="txLink" href="#" target="_blank" rel="noopener">—</a><br>
+              <span id="txConfirmations">Waiting for confirmation…</span>
+            </div>
+
+            <div class="invoice-actions">
+              <button class="btn btn-secondary" id="checkNowBtn" type="button">Check payment now</button>
+              <button class="btn btn-primary" id="newOrderBtn" type="button" hidden>Start a new order</button>
+              <span class="auto-note"><span class="pulse-dot"></span>Checking automatically every few seconds</span>
+            </div>
+          </section>
+
+          <!-- SUCCESS -->
+          <section class="success-card" id="successCard" hidden aria-live="polite">
+            <div class="success-icon">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h2>Payment confirmed. You're in.</h2>
+            <p>Your <b id="successPlanName">Solo</b> lifetime licence is ready and has been saved in this browser. Keep the key below somewhere safe.</p>
+
+            <div class="license-box">
+              <span class="copy-label">Your lifetime licence key</span>
+              <textarea class="license-text" id="licenseValue" readonly spellcheck="false" aria-label="Your lifetime licence key"></textarea>
+            </div>
+
+            <div class="success-actions">
+              <a class="btn btn-primary" href="app.html">Open CrawlHalo app <span class="arrow">→</span></a>
+              <button class="btn btn-secondary" id="copyLicenseBtn" type="button">Copy licence key</button>
+            </div>
+
+            <div class="save-note">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2.8l6 2.3v4.8c0 3.8-2.5 6.9-6 8.3-3.5-1.4-6-4.5-6-8.3V5.1l6-2.3z" stroke="currentColor" stroke-width="1.5"/><path d="M10 6.8v4.4M10 13.4v.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              <span>Save this key. It is stored in this browser and needed to activate CrawlHalo on other devices. If you added an email, you can recover it with your order ID and email. This was a one-time payment — there is no subscription to cancel.</span>
+            </div>
+          </section>
+        </div>
+
+        <!-- SIDE -->
+        <aside>
+          <div class="side-card" id="instructionsCard">
+            <h3>How to pay</h3>
+            <ol class="invoice-instructions">
+              <li><b>1</b><span>Open your Bitcoin wallet and scan the QR code, or copy the address and exact amount. Send <strong id="instructionSats">— sats</strong> to <strong id="instructionAddress" class="mono" style="font-size:11.5px;overflow-wrap:anywhere">—</strong>.</span></li>
+              <li><b>2</b><span>Use the <strong>exact amount</strong>. The last few sats are a unique identifier that lets us match your payment automatically. Underpayments and overpayments will not unlock a licence by themselves.</span></li>
+              <li><b>3</b><span>Wait for <strong id="instructionConfirmations">1 confirmation</strong>. Your licence appears on this page automatically and is saved in this browser. Keep the page open or bookmark it to check later.</span></li>
+            </ol>
+            <p class="form-hint" style="margin-bottom:0">This is an on-chain Bitcoin payment. Only send BTC on the Bitcoin network. Do not use Lightning, wrapped BTC, or an exchange withdrawal that changes the amount.</p>
+          </div>
+
+          <div class="side-card">
+            <h3>Order details</h3>
+            <div id="orderDetails"></div>
+          </div>
+
+          <div class="side-card">
+            <h3>Need a hand?</h3>
+            <p class="form-hint" style="margin-bottom:12px">Sent the wrong amount or paid after expiry? Send us your order ID and transaction ID and we'll sort it out.</p>
+            <a class="btn btn-secondary btn-sm" id="supportLink" href="https://github.com/sbdhkfl/crawlhalo/issues" target="_blank" rel="noopener">Contact support</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <p class="price-footnote" style="margin-top:34px">
+      By buying a licence you agree to the <a href="terms.html" style="color:var(--text-soft);text-decoration:underline;text-underline-offset:3px">terms</a>,
+      <a href="privacy.html" style="color:var(--text-soft);text-decoration:underline;text-underline-offset:3px">privacy policy</a>, and
+      <a href="refunds.html" style="color:var(--text-soft);text-decoration:underline;text-underline-offset:3px">refund policy</a>.
+    </p>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/vendor/qrcode.min.js"></script>
+  <script type="module" src="js/checkout.js"></script>
+</body>
+</html>
